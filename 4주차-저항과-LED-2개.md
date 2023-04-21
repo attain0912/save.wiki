@@ -131,3 +131,5 @@ void loop() {
 https://user-images.githubusercontent.com/100738584/227492475-27722269-45fa-4b16-9c6a-f3d4fe192ae3.mp4
 
 1초 간격으로 두개의 LED가 모두 점멸을 하게 된다.
+
+후기: LED가 2개로 늘어난 만큼 코드에서 신경을 써야할 부분이 있었지만 다 하고 나닌 나름 할만했던것 같다.
