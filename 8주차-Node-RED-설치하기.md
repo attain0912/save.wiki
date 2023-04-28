@@ -69,15 +69,15 @@ http://  의 주소를 복사한 후 크롬 혹은 엣지에 붙여넣기를 한
 
 # 2. node-red 기초("Hello World!" 출력)
 
-## 2-1. "플로우 1"에 좌측의 common의 "inject"와 "debug"를 갖다 놓는다.
+2-1. "플로우 1"에 좌측의 common의 "inject"와 "debug"를 갖다 놓는다.
 
 ![image](https://user-images.githubusercontent.com/100738584/235055741-3d939458-0121-49ed-9b5a-172c9f1ed685.png)
 
-## 2-2. 플로우 창에 놓아진 inject을 더블 클릭해 "timestamp"을 "string"으로 바꾸고 "Hello World!"라고 입력한다.
+2-2. 플로우 창에 놓아진 inject을 더블 클릭해 "timestamp"을 "string"으로 바꾸고 "Hello World!"라고 입력한다.
 
 ![image](https://user-images.githubusercontent.com/100738584/235055896-22850cb9-8724-47b5-95a6-b33fb19f819b.png)
 
-## 2-3. inject의 우측 중앙의 네모를 debug의 좌측과 연결한다.
+2-3. inject의 우측 중앙의 네모를 debug의 좌측과 연결한다.
 
 ![image](https://user-images.githubusercontent.com/100738584/235056076-7ad35ca3-7916-4f83-8b01-463d22999945.png)
 
@@ -87,11 +87,11 @@ http://  의 주소를 복사한 후 크롬 혹은 엣지에 붙여넣기를 한
 
 # 3. dashboard 설치하기
 
-## 3-1. 우측 상단의 석 삼자 무늬를 누른후 "팔렛트 관리"를 누른다.
+3-1. 우측 상단의 석 삼자 무늬를 누른후 "팔렛트 관리"를 누른다.
 
 ![image](https://user-images.githubusercontent.com/100738584/235056625-c2d74182-5aee-48d2-a6ea-3b29f4ba51fd.png)
 
-## 3-2. dashboard를 검색 후 "node-red-dashboard"를 설치한다.
+3-2. dashboard를 검색 후 "node-red-dashboard"를 설치한다.
 
 ![image](https://user-images.githubusercontent.com/100738584/235056838-812c8109-bbd9-45d0-9bcf-a21e4bafaaac.png)
 
