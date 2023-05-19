@@ -46,7 +46,7 @@ void initWiFi() {
 
 코드의 경우 그대로 사용하는데 주석으로 된 내용을 바탕으로 4개의 값을 입력한 후 사용하여야 한다.
 
-
+```
 #include <WiFi.h>
 #include <ThingSpeak.h>
 
@@ -76,3 +76,4 @@ void initWiFi() {
     Serial.println(".");
   }
 }
+```
