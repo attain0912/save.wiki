@@ -46,3 +46,33 @@ void initWiFi() {
 
 코드의 경우 그대로 사용하는데 주석으로 된 내용을 바탕으로 4개의 값을 입력한 후 사용하여야 한다.
 
+
+#include <WiFi.h>
+#include <ThingSpeak.h>
+
+const char* ssid = "[WIFI 이름]";
+const char* password = "[WIFI password]";
+WiFiClient client;
+unsigned long ch1_ID = 2154528;
+const char* ch1_WriteKey = "I2FS3AJV7RE8BQAY";
+
+void setup() {
+  Serial.begin(115200);
+  delay(10);
+  initWiFi();
+  ThingSpeak.begin(client);
+}
+void loop() {
+  int i;
+  for (i = 0; i < 4; ++i) {
+    ThingSpeak.writeField(ch1_ID, 1, i, ch1_WriteKey);
+    delay(2000);
+  }
+}
+void initWiFi() {
+  WiFi.begin(ssid, password);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.println(".");
+  }
+}
