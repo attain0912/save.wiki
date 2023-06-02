@@ -79,4 +79,4 @@ EspMQTTClient client(
 # 어려웠던 점과 해결방식
 
 사실 다른 학생들이 한 것을 그대로 실행하였을 때에는 정말 잘 안됬다. 특히나 MQTT와의 연결이 가장 문제였는데, 이 부분은 외국 GITHUB 작성자의 내용을 도움을 해결을 하였다.(EspMQTTClient client() 내부 코드)
-사실 위의 방법이 가장 깔끔한 것 같다.
+사실 위의 방법이 가장 깔끔한 것 같다.  -> GITHUB 주소(https://github.com/plapointe6/EspMQTTClient)
