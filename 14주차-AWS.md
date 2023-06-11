@@ -37,57 +37,40 @@ AWS란 Amazon Web Services의 약자로 아마존이 제공하는 클라우딩 �
 
 #define SECRET
 #define THINGNAME "Mtest"
-// The MQTT topics that this device should publish/subscribe
 #define AWS_IOT_PUBLISH_TOPIC   "outTopic"
 #define AWS_IOT_SUBSCRIBE_TOPIC "inTopic"
 
 WiFiClientSecure net = WiFiClientSecure();
 MQTTClient client = MQTTClient(256);
-const char WIFI_SSID[] = "i2r";
-const char WIFI_PASSWORD[] = "00000000";
-const char AWS_IOT_ENDPOINT[] = "*****************.iot.us-east-2.amazonaws.com";
+const char WIFI_SSID[] = "(와이파이 이름)";
+const char WIFI_PASSWORD[] = "(와이파이 비밀번호)";
+const char AWS_IOT_ENDPOINT[] = "~~~~~~~~~~~~.iot.us-east-2.amazonaws.com";
 
 WiFiClientSecure net = WiFiClientSecure();
 MQTTClient client = MQTTClient(256);
 const char WIFI_SSID[] = "i2r";
 const char WIFI_PASSWORD[] = "00000000";
-const char AWS_IOT_ENDPOINT[] = "*****************.iot.us-east-2.amazonaws.com";
+const char AWS_IOT_ENDPOINT[] = "~~~~~~~~~~~~.iot.us-east-2.amazonaws.com";
 
-void connectAWS()
-{
+void connectAWS(){
   WiFi.mode(WIFI_STA);
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
-  
-  // Wi-Fi 연결을 수행합니다.
-  // Wi-Fi가 연결될 때까지 연결 상태를 확인합니다.
 
-  // Configure WiFiClientSecure to use the AWS IoT device credentials
+//인증키를 사용하여 구성
   net.setCACert(AWS_CERT_CA);
   net.setCertificate(AWS_CERT_CRT);
   net.setPrivateKey(AWS_CERT_PRIVATE);
-  
-  // AWS IoT의 장치 인증서와 개인 키를 사용하여 WiFiClientSecure를 구성합니다.
 
-  // MQTT 브로커에 연결합니다.
+
   client.begin(AWS_IOT_ENDPOINT, 8883, net);
-
-  // Create a message handler
   client.onMessage(messageHandler);
-  
-  // 메시지 처리기를 생성합니다.
-
-  // AWS IoT에 연결을 시도합니다.
   while (!client.connect(THINGNAME)) {
     delay(100);
   }
-  
-  // AWS IoT에 연결되면 구독을 수행합니다.
   client.subscribe(AWS_IOT_SUBSCRIBE_TOPIC);
 }
 
-void publishMessage()
-{
-  // 센서 데이터를 JSON 형식으로 만듭니다.
+void publishMessage(){
   StaticJsonDocument<200> doc;
   doc["time"] = millis();
   doc["sensor_a0"] = analogRead(0);
@@ -99,10 +82,6 @@ void publishMessage()
 
 void messageHandler(String &topic, String &payload) {
   Serial.println("incoming: " + topic + " - " + payload);
-
-//  StaticJsonDocument<200> doc;
-//  deserializeJson(doc, payload);
-//  const char* message = doc["message"];
 }
 
 void setup() {
@@ -115,7 +94,8 @@ void loop() {
   client.loop();
   delay(1000);
 }
-
-
 ```
 
+위의 코드를 사용하여 ESP32에 업로드 한다.
+
+그후 와이파이에 연결되면 
