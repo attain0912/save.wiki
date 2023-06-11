@@ -1,5 +1,14 @@
-글
-사진 순으로 기재함
+### MQTT란 무엇인가?
+
+* MQTT란  낮은 대역폭의 소형 디바이스에 최적화된 메시징 프로토콜이다.
+
+### MQTT의 특징
+
+** 저전력, 낮은 대역폭에서 사용가능
+
+*
+
+***
 
 esp32와 연결할 MQTT사이트 주소: https://www.hivemq.com/demos/websocket-client/?fbclid=IwAR0BcrMLb13Doq5yrz-6aAo9PyMYH7btV8tD_bY11Olu12yRnScyu7G23xw
 
