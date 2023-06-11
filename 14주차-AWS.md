@@ -28,123 +28,94 @@ AWS란 Amazon Web Services의 약자로 아마존이 제공하는 클라우딩 �
 ### 코드
 
 ```
-#include "secrets.h"  // WiFi 네트워크 이름과 암호를 정의하는 secrets.h 파일을 포함합니다.
-
+#include <pgmspace.h>
+#include "secrets.h"
 #include <WiFiClientSecure.h>
-
 #include <MQTTClient.h>
-
 #include <ArduinoJson.h>
-
 #include "WiFi.h"
 
-#define AWS_IOT_PUBLISH_TOPIC   "esp32/pub"  // MQTT로 게시할 토픽을 정의합니다.
+#define SECRET
+#define THINGNAME "Mtest"
+// The MQTT topics that this device should publish/subscribe
+#define AWS_IOT_PUBLISH_TOPIC   "outTopic"
+#define AWS_IOT_SUBSCRIBE_TOPIC "inTopic"
 
-#define AWS_IOT_SUBSCRIBE_TOPIC "esp32/sub"  // MQTT로 구독할 토픽을 정의합니다.
+WiFiClientSecure net = WiFiClientSecure();
+MQTTClient client = MQTTClient(256);
+const char WIFI_SSID[] = "i2r";
+const char WIFI_PASSWORD[] = "00000000";
+const char AWS_IOT_ENDPOINT[] = "*****************.iot.us-east-2.amazonaws.com";
 
-WiFiClientSecure net = WiFiClientSecure();  // 안전한 WiFi 클라이언트를 생성합니다.
-
-MQTTClient client = MQTTClient(256);  // MQTT 클라이언트를 생성합니다.
+WiFiClientSecure net = WiFiClientSecure();
+MQTTClient client = MQTTClient(256);
+const char WIFI_SSID[] = "i2r";
+const char WIFI_PASSWORD[] = "00000000";
+const char AWS_IOT_ENDPOINT[] = "*****************.iot.us-east-2.amazonaws.com";
 
 void connectAWS()
-
 {
-
-  WiFi.mode(WIFI_STA);  // WiFi를 Station 모드로 설정합니다.
-
-  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);  // WiFi 네트워크에 연결합니다.
-
-  Serial.println("Connecting to Wi-Fi");
-
-  while (WiFi.status() != WL_CONNECTED) {  // WiFi 연결이 완료될 때까지 대기합니다.
-
-    delay(500);
-
-    Serial.print(".");
-
-  }
+  WiFi.mode(WIFI_STA);
+  WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
   
-  net.setCACert(AWS_CERT_CA);  // AWS IoT 장치 자격 증명을 설정합니다.
+  // Wi-Fi 연결을 수행합니다.
+  // Wi-Fi가 연결될 때까지 연결 상태를 확인합니다.
 
+  // Configure WiFiClientSecure to use the AWS IoT device credentials
+  net.setCACert(AWS_CERT_CA);
   net.setCertificate(AWS_CERT_CRT);
-
   net.setPrivateKey(AWS_CERT_PRIVATE);
+  
+  // AWS IoT의 장치 인증서와 개인 키를 사용하여 WiFiClientSecure를 구성합니다.
 
-  client.begin(AWS_IOT_ENDPOINT, 8883, net);  // AWS IoT 엔드포인트 및 포트로 MQTT 클라이언트를 설정합니다.
+  // MQTT 브로커에 연결합니다.
+  client.begin(AWS_IOT_ENDPOINT, 8883, net);
 
-  client.onMessage(messageHandler);  // 메시지 핸들러를 등록합니다.
+  // Create a message handler
+  client.onMessage(messageHandler);
+  
+  // 메시지 처리기를 생성합니다.
 
-  Serial.print("Connecting to AWS IoT");
-
-  while (!client.connect(THINGNAME)) {  // AWS IoT에 연결합니다.
-
-    Serial.print(".");
-
+  // AWS IoT에 연결을 시도합니다.
+  while (!client.connect(THINGNAME)) {
     delay(100);
-
   }
   
-  if (!client.connected()) {  // 연결이 실패한 경우 처리합니다.
-
-    Serial.println("AWS IoT Timeout!");
-
-    return;
-
-  }
-
-  client.subscribe(AWS_IOT_SUBSCRIBE_TOPIC);  // 토픽을 구독합니다.
-
-  Serial.println("AWS IoT Connected!");
-
+  // AWS IoT에 연결되면 구독을 수행합니다.
+  client.subscribe(AWS_IOT_SUBSCRIBE_TOPIC);
 }
 
 void publishMessage()
-
 {
-
+  // 센서 데이터를 JSON 형식으로 만듭니다.
   StaticJsonDocument<200> doc;
-
   doc["time"] = millis();
-
   doc["sensor_a0"] = analogRead(0);
-
   char jsonBuffer[512];
+  serializeJson(doc, jsonBuffer); // print to client
 
-  serializeJson(doc, jsonBuffer);  // JSON 문서를 직렬화하여 문자열로 변환합니다.
-
-  client.publish(AWS_IOT_PUBLISH_TOPIC, jsonBuffer);  // MQTT 토픽에 메시지를 게시합니다.
-
+  client.publish(AWS_IOT_PUBLISH_TOPIC, jsonBuffer);
 }
 
-void messageHandler(String &topic, String &payload)
-
-{
-
+void messageHandler(String &topic, String &payload) {
   Serial.println("incoming: " + topic + " - " + payload);
 
-  // JSON 메시지를 처리하는 추가적인 로직을 여기에 추가할 수 있습니다.
-
+//  StaticJsonDocument<200> doc;
+//  deserializeJson(doc, payload);
+//  const char* message = doc["message"];
 }
 
-void setup()
-
-{
-
-  Serial.begin(9600);  // 시리얼 통신을 시작합니다.
-
-  connectAWS();  // AWS IoT에 연결합니다.
-
+void setup() {
+  Serial.begin(9600);
+  connectAWS();
 }
 
-void loop()
-
-{
-
-  publishMessage();  // 메시지를 게시합니다.
-
-  client.loop();  // MQTT 클라이언트를 처리합니다.
-
+void loop() {
+  publishMessage();
+  client.loop();
   delay(1000);
 }
+
+
 ```
 
