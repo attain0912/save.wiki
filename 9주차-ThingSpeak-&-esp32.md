@@ -1,3 +1,10 @@
+## "Thing Speak"이 무엇인가?
+
+*사용자가 데이터를 업로드하고 다른 사용자와 고융할수 있는 다양한 오픈 소스 기능을 제공하는 인터넷상으 iot 플랫폼읻.
+ 
+*MATLAB를 이용한 데이터 분석도 가능하며, 이를 통해 사용자는 IoT장치에서 수집한 데이터를 쉽게 분석하고, 다양한 분야에서 활용할 수 있다.
+
+
 ![image](https://github.com/attain0912/save/assets/100738584/0892b0cb-d8be-4b70-88ff-63fddbf2a0f5)
 
 위 사이트(https://thingspeak.com/)에 접속하여 회원가입 후 이동되는 다음 페이지(아래 사진)에서 "New Channel"을 눌러 새 채널을 만든다.
